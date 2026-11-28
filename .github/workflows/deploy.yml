@@ -1,4 +1,4 @@
-name: Deploy static content to Github Pages
+name: Deploy SvelteKit to GitHub Pages
 
 on:
   push:
@@ -11,7 +11,7 @@ permissions:
   id-token: write
 
 concurrency:
-  group: "pages"
+  group: pages
   cancel-in-progress: false
 
 jobs:
@@ -26,18 +26,22 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: npm
+          cache-dependency-path: key-practice/package-lock.json
 
       - name: Install dependencies
-        run: |
-          cd key-practice
-          npm install
-          npm run build
-      
+        working-directory: key-practice
+        run: npm ci
+
+      - name: Build
+        working-directory: key-practice
+        run: npm run build
+
       - name: Upload Artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ./dist
+          path: key-practice/build
 
-      - name: Deploy 
+      - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
