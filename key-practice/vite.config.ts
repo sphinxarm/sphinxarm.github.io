@@ -16,7 +16,7 @@ export default defineConfig({
             adapter: adapter(),
 
             paths: {
-                base: '/sphinxarm-github.io'
+                base: '/sphinxarm.github.io'
             }
         })
     ]
